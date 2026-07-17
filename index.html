@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>3D 跳一跳</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: #1b2a3a;
+      font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+      -webkit-user-select: none; user-select: none; touch-action: none; }
+    #game { position: fixed; inset: 0; display: block; }
+
+    .ui { position: fixed; pointer-events: none; z-index: 10; }
+
+    #score-wrap { top: 4.5%; left: 0; right: 0; text-align: center; color: #fff; }
+    #score { font-size: clamp(48px, 9vw, 84px); font-weight: 800;
+      text-shadow: 0 3px 12px rgba(0,0,0,.35); line-height: 1; }
+    #best { margin-top: 6px; font-size: 15px; opacity: .85; letter-spacing: 1px; }
+
+    #hint { bottom: 9%; left: 0; right: 0; text-align: center; color: #fff;
+      font-size: 16px; opacity: .9; text-shadow: 0 2px 8px rgba(0,0,0,.4);
+      transition: opacity .6s; }
+    #hint.hidden { opacity: 0; }
+
+    #power-wrap { bottom: 4.5%; left: 50%; transform: translateX(-50%);
+      width: min(320px, 70vw); height: 8px; border-radius: 99px;
+      background: rgba(255,255,255,.18); overflow: hidden; opacity: 0; transition: opacity .15s; }
+    #power-wrap.show { opacity: 1; }
+    #power-bar { height: 100%; width: 0%; border-radius: 99px;
+      background: linear-gradient(90deg, #ffd166, #ef476f); }
+
+    .popup { position: fixed; z-index: 11; pointer-events: none; color: #ffd166;
+      font-size: 30px; font-weight: 800; text-shadow: 0 2px 8px rgba(0,0,0,.45);
+      animation: pop .9s ease-out forwards; }
+    @keyframes pop {
+      0%   { transform: translate(-50%, 0) scale(.6); opacity: 0; }
+      18%  { transform: translate(-50%, -16px) scale(1.15); opacity: 1; }
+      100% { transform: translate(-50%, -74px) scale(1); opacity: 0; }
+    }
+
+    #overlay { inset: 0; display: flex; align-items: center; justify-content: center;
+      background: rgba(10, 18, 30, .55); backdrop-filter: blur(6px);
+      opacity: 0; pointer-events: none; transition: opacity .35s; }
+    #overlay.show { opacity: 1; pointer-events: auto; }
+    #panel { text-align: center; color: #fff; padding: 38px 52px;
+      background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16);
+      border-radius: 22px; box-shadow: 0 18px 60px rgba(0,0,0,.4); }
+    #panel h1 { font-size: 30px; margin-bottom: 10px; }
+    #final-score { font-size: 64px; font-weight: 800; color: #ffd166; line-height: 1.1; }
+    #final-best { font-size: 14px; opacity: .8; margin: 8px 0 24px; }
+    #restart { pointer-events: auto; cursor: pointer; border: none; outline: none;
+      font-size: 18px; font-weight: 700; color: #1b2a3a; padding: 13px 44px;
+      border-radius: 99px; background: linear-gradient(135deg, #ffd166, #ffb347);
+      box-shadow: 0 6px 20px rgba(255, 180, 60, .4); transition: transform .12s; }
+    #restart:active { transform: scale(.94); }
+
+    #mute { top: 16px; right: 16px; width: 42px; height: 42px; pointer-events: auto;
+      display: flex; align-items: center; justify-content: center; cursor: pointer;
+      border-radius: 12px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2);
+      font-size: 20px; color: #fff; }
+  </style>
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <div class="ui" id="score-wrap">
+    <div id="score">0</div>
+    <div id="best">最高分 0</div>
+  </div>
+  <div class="ui" id="hint">按住屏幕 / 空格键蓄力，松开起跳</div>
+  <div class="ui" id="power-wrap"><div id="power-bar"></div></div>
+  <div class="ui" id="mute" title="声音开关">🔊</div>
+
+  <div class="ui" id="overlay">
+    <div id="panel">
+      <h1>游戏结束</h1>
+      <div id="final-score">0</div>
+      <div id="final-best">最高分 0</div>
+      <button id="restart">再来一局</button>
+    </div>
+  </div>
+
+  <script type="importmap">
+    { "imports": { "three": "./lib/three.module.js" } }
+  </script>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
